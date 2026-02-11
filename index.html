@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colloquium 2026 | VIP Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="header">
+            <h1>COLLOQUIUM 2026</h1>
+            <p>PREMIUM TECH PASS</p>
+        </div>
+
+        <div class="cart-summary">
+            <div class="item">
+                <span class="item-name">All-Access Event Pass</span>
+                <span class="item-price" id="display-price">₹0</span>
+            </div>
+            <div class="total-row">
+                <span>Total Amount</span>
+                <span id="total-price">₹0</span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <label>Shipping Address</label>
+            <input type="text" id="address-input" placeholder="Enter Delivery Address" onkeydown="if(event.keyCode==32){this.value='';}" />
+            
+            <div id="terms-section">
+                <input type="checkbox" id="terms-check">
+                <label for="terms-check">Accept Colloquium Terms</label>
+            </div>
+        </div>
+
+        <div class="action-area">
+            <button id="purchase-btn" class="buy-btn">PAY NOW</button>
+        </div>
+
+        <div id="console-box">
+            [SYSTEM] Initializing Colloquium Payment Gateway...
+            <br>[ERROR] Logic mismatch in 'itemQuantity'
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
