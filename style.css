@@ -50,20 +50,20 @@ body {
     box-sizing: border-box;
 }
 
-/* BUG 4: Hidden behind background */
+
 #terms-section {
     margin-top: 20px;
     position: relative;
-    z-index: -1; 
+    z-index: 0; 
 }
 
-/* BUG 1: Zero width button */
+
 .buy-btn {
     background: #D4AF37;
     color: black;
     border: none;
     padding: 15px;
-    width: 0px; 
+     
     font-weight: bold;
     cursor: pointer;
     overflow: hidden;

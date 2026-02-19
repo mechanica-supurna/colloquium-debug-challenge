@@ -1,5 +1,5 @@
-// BUG 2: Quantity set to 0
-let itemQuantity = 0; 
+
+let itemQuantity = 5;
 const unitPrice = 2500; // Cost in INR
 
 function updatePricing() {
@@ -18,9 +18,9 @@ function passToColloquium() {
     }
 }
 
-document.getElementById('purchase-btn').addEventListener('click', function() {
-    // BUG 5: Misspelled function call
-    process_payment_v3(); 
+document.getElementById('purchase-btn').addEventListener('click', function () {
+    
+    passToColloquium();
 });
 
 updatePricing();

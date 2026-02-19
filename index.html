@@ -1,48 +1,364 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colloquium 2026 | VIP Access</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HangAuth Ultimate</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Orbitron',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:white;
+}
+
+/* ================= LOGIN PAGE ================= */
+#loginPage{
+  display:flex;
+  height:100vh;
+}
+
+.left{
+  width:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+
+.right{
+  width:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(20px);
+}
+
+.card{
+  width:400px;
+  padding:40px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 0 25px rgba(34,197,94,0.3);
+}
+
+.card h2{
+  text-align:center;
+  margin-bottom:25px;
+  color:#22c55e;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+  background:#1e293b;
+  color:white;
+}
+
+input:focus{
+  box-shadow:0 0 10px #22c55e;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #22c55e;
+}
+
+.question-box{
+  margin-top:15px;
+  padding:15px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.error{
+  margin-top:10px;
+  padding:10px;
+  background:#ef4444;
+  border-radius:8px;
+  text-align:center;
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+.success{
+  text-align:center;
+  margin-top:15px;
+  color:#22c55e;
+  font-size:18px;
+}
+
+/* Hangman */
+svg line, svg circle{
+  stroke:white;
+  stroke-width:4;
+  opacity:0;
+  transition:0.5s;
+}
+
+.glow{
+  stroke:#22c55e;
+  filter:drop-shadow(0 0 10px #22c55e);
+  opacity:1;
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:#0f172a;
+  padding:30px;
+  border-radius:15px;
+  width:300px;
+  text-align:center;
+  border:1px solid #22c55e;
+}
+
+/* ================= DASHBOARD ================= */
+#dashboard{
+  display:none;
+  height:100vh;
+  background:#f8fafc;
+  color:black;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 70px;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px 8px;
+  background:white;
+  border-right:1px solid #ddd;
+}
+
+.sidebar:hover {
+  width: 220px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 12px;
+  color: black;
+}
+
+.menu-item i {
+  font-size: 20px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.menu-text {
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.sidebar:hover .menu-text {
+  opacity: 1;
+}
+
+.sidebar:hover .menu-item:hover {
+  background-color: #dbeafe;
+}
+
+.logout {
+  margin-top: auto;
+}
+
+.main-content{
+  margin-left:70px;
+  padding:40px;
+  transition:margin-left 0.3s ease;
+}
+
+.sidebar:hover ~ .main-content{
+  margin-left:220px;
+}
+</style>
 </head>
+
 <body>
-    <div class="checkout-container">
-        <div class="header">
-            <h1>COLLOQUIUM 2026</h1>
-            <p>PREMIUM TECH PASS</p>
-        </div>
 
-        <div class="cart-summary">
-            <div class="item">
-                <span class="item-name">All-Access Event Pass</span>
-                <span class="item-price" id="display-price">₹0</span>
-            </div>
-            <div class="total-row">
-                <span>Total Amount</span>
-                <span id="total-price">₹0</span>
-            </div>
-        </div>
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage">
 
-        <div class="form-section">
-            <label>Shipping Address</label>
-            <input type="text" id="address-input" placeholder="Enter Delivery Address" onkeydown="if(event.keyCode==32){this.value='';}" />
-            
-            <div id="terms-section">
-                <input type="checkbox" id="terms-check">
-                <label for="terms-check">Accept Colloquium Terms</label>
-            </div>
-        </div>
+  <div class="left" onclick="openModal()">
+    <svg width="300" height="400">
+      <line x1="50" y1="20" x2="150" y2="20"/>
+      <line x1="50" y1="20" x2="50" y2="350"/>
+      <line x1="50" y1="350" x2="200" y2="350"/>
+      <line x1="150" y1="20" x2="150" y2="70"/>
 
-        <div class="action-area">
-            <button id="purchase-btn" class="buy-btn">PAY NOW</button>
-        </div>
+      <circle id="head" cx="150" cy="100" r="30"/>
+      <line id="body" x1="150" y1="130" x2="150" y2="220"/>
+      <line id="leftArm" x1="150" y1="150" x2="110" y2="190"/>
+      <line id="rightArm" x1="150" y1="150" x2="190" y2="190"/>
+      <line id="leftLeg" x1="150" y1="220" x2="110" y2="280"/>
+      <line id="rightLeg" x1="150" y1="220" x2="190" y2="280"/>
+    </svg>
+  </div>
 
-        <div id="console-box">
-            [SYSTEM] Initializing Colloquium Payment Gateway...
-            <br>[ERROR] Logic mismatch in 'itemQuantity'
-        </div>
+  <div class="right">
+    <div class="card">
+      <h2>HangAuth Login</h2>
+      <input type="text" id="username" placeholder="Enter your warrior name..." />
+      <button onclick="startGame()">Start Challenge</button>
+      <div id="questionSection"></div>
+      <div id="message"></div>
     </div>
-    <script src="script.js"></script>
+  </div>
+
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="dashboard">
+
+  <div class="sidebar">
+    <div class="menu-item"><i class="fas fa-home"></i><span class="menu-text">Home</span></div>
+    <div class="menu-item"><i class="fas fa-user"></i><span class="menu-text">Profile</span></div>
+    <div class="menu-item"><i class="fas fa-chart-line"></i><span class="menu-text">Analytics</span></div>
+    <div class="menu-item"><i class="fas fa-cog"></i><span class="menu-text">Settings</span></div>
+    <div class="menu-item"><i class="fas fa-user-circle"></i><span class="menu-text">John Doe</span></div>
+    <div class="menu-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span class="menu-text">Logout</span></div>
+  </div>
+
+  <div class="main-content">
+    <h1>🔥 Welcome to HangAuth Dashboard</h1>
+    <p>You conquered the hangman challenge successfully.</p>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Forgot Password?</h3>
+    <input type="email" placeholder="Enter email">
+    <button onclick="closeModal()">Send Reset Link</button>
+  </div>
+</div>
+
+<script>
+const questions=[
+{q:"Favorite color?",a:"green"},
+{q:"Lucky number?",a:"7"},
+{q:"Birth city?",a:"delhi"},
+{q:"Pet name?",a:"leo"},
+{q:"Dream job?",a:"developer"},
+{q:"Secret code?",a:"hangauth"}
+];
+
+let current=0;
+let parts=["head","body","leftArm","rightArm","leftLeg","rightLeg"];
+
+function startGame(){
+if(document.getElementById("username").value===""){
+alert("Enter username first!");
+return;
+}
+showQuestion();
+}
+
+function showQuestion(){
+if(current>=questions.length){
+document.getElementById("message").innerHTML="<div class='success'>Access Granted 🔥</div>";
+setTimeout(()=>{
+document.getElementById("loginPage").style.display="none";
+document.getElementById("dashboard").style.display="block";
+},1000);
+return;
+}
+
+document.getElementById("questionSection").innerHTML=
+`<div class="question-box">
+<p>${questions[current].q}</p>
+<input type="text" id="answer">
+<button onclick="checkAnswer()">Submit</button>
+</div>`;
+}
+
+function checkAnswer(){
+let ans=document.getElementById("answer").value.toLowerCase();
+if(ans===questions[current].a){
+document.getElementById(parts[current]).classList.add("glow");
+current++;
+document.getElementById("message").innerHTML="";
+showQuestion();
+}else{
+document.getElementById("message").innerHTML="<div class='error'>Wrong answer. The noose tightens...</div>";
+}
+}
+
+function logout(){
+location.reload();
+}
+
+function openModal(){
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+</script>
+
 </body>
 </html>
